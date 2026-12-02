@@ -13,6 +13,12 @@ API em Django REST Framework da plataforma 3D georreferenciada de dados territor
 Arquitetura (conforme o documento *Plataforma 3D – Arquitetura Tecnológica*):
 `CesiumJS → API Django/GeoDjango → PostgreSQL/PostGIS`. O front nunca acessa o banco.
 
+## Documentação de Engenharia e Prompts
+
+* `docs/engenharia-prompts.md` — Uso de IA como apoio de engenharia, critérios de validação e arquitetura.
+* `docs/prompts/` — Histórico e evolução dos prompts utilizados no desenvolvimento.
+* `docs/prompts-falhos.md` — Registro de falhas reais (câmera do CesiumJS e inversão de coordenadas) e ajustes aplicados.
+
 ## Como rodar (Docker — recomendado)
 
 O GeoDjango precisa das bibliotecas GDAL/GEOS/PROJ. Elas já vêm na imagem da API, então
@@ -249,6 +255,12 @@ ConectaTerritorio3d-/
 │   └── urls.py               Rotas principais: /admin/, /api/v1/, /api/, /api/docs/
 ├── dados_geograficos/        GeoJSON de origem (malha municipal de PE)
 ├── DB/init.sql               Habilita o PostGIS na criação do banco
+├── docs/                     Documentação de engenharia de prompt, prompts versionados e falhas
+├── static/                   Arquivos estáticos da interface web
+│   ├── css/                  Folhas de estilo da interface
+│   └── js/                   Scripts do front-end e visualização (CesiumJS)
+├── templates/                Templates HTML renderizados pelo Django
+│   └── index.html            Página principal da aplicação web
 ├── Dockerfile                Imagem da API com GDAL/GEOS/PROJ
 ├── compose.yaml              Sobe PostGIS (db) + API (api)
 ├── .env.example              Modelo das variáveis de ambiente
